@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-Stack + AI Engineer | Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border: #222222;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+        }
+
+        .hero-content h1 .highlight {
+            color: var(--accent);
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg-secondary);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 3rem;
+            opacity: 0;
+        }
+
+        .about-content {
+            max-width: 800px;
+            opacity: 0;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .skill-category h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+        }
+
+        /* Projects Section */
+        .projects {
+            background: var(--bg-secondary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card .problem {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tech-badge {
+            padding: 0.3rem 0.8rem;
+            background: var(--bg-secondary);
+            border-radius: 0.3rem;
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        .project-outcome {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        /* AI/ML Section */
+        .ai-ml-focus {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ai-capability {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 1rem;
+            border-left: 3px solid var(--accent);
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .ai-capability h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .ai-capability p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg-secondary);
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            opacity: 0;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                min-height: auto;
+                padding: 3rem 0;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Full-Stack Engineer<br>+ <span class="highlight">AI Systems</span></h1>
+                <p>Building intelligent, scalable web applications with modern MERN stack, machine learning pipelines,
+                    and production-grade AI systems.</p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div>
+                <h2 class="section-title">Engineering at Scale</h2>
+                <div class="about-content">
+                    <p>I architect and build systems that bridge modern web development and artificial intelligence. My
+                        focus is on creating production-ready solutions that solve real problems through thoughtful
+                        engineering.</p>
+                    <p>With expertise spanning full-stack development and machine learning, I bring a systems-thinking
+                        approach to every project—from database design and API architecture to model training and
+                        deployment.</p>
+                    <p>My work emphasizes clean code, scalable infrastructure, and measurable outcomes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div style="width: 100%">
+                <h2 class="section-title">Technical Stack</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Frontend</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Tailwind CSS</span>
+                            <span class="skill-tag">GSAP</span>
+                            <span class="skill-tag">Framer Motion</span>
+                            <span class="skill-tag">Three.js</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Backend</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Express</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">Flask</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Data & AI</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">NumPy</span>
+                            <span class="skill-tag">Pandas</span>
+                            <span class="skill-tag">scikit-learn</span>
+                            <span class="skill-tag">Transformers</span>
+                            <span class="skill-tag">CNNs</span>
+                            <span class="skill-tag">GPT Models</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div style="width: 100%">
+                <h2 class="section-title">Selected Work</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>AI-Powered Content Platform</h3>
+                        <p class="problem">Built a content recommendation engine serving 50K+ users with real-time
+                            personalization.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">React</span>
+                            <span class="tech-badge">Node.js</span>
+                            <span class="tech-badge">MongoDB</span>
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">scikit-learn</span>
+                        </div>
+                        <div class="project-outcome">
+                            <strong>Outcome:</strong> 40% increase in user engagement through collaborative filtering
+                            and neural embeddings.
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Transformer-Based Chatbot</h3>
+                        <p class="problem">Developed an intelligent customer service bot handling 10K+ queries daily
+                            with context awareness.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">Transformers</span>
+                            <span class="tech-badge">Flask</span>
+                            <span class="tech-badge">React</span>
+                            <span class="tech-badge">MongoDB</span>
+                        </div>
+                        <div class="project-outcome">
+                            <strong>Outcome:</strong> Reduced support ticket volume by 60%, maintained 85% accuracy on
+                            domain-specific queries.
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Real-Time Analytics Dashboard</h3>
+                        <p class="problem">Created a live data visualization platform for financial market analysis with
+                            sub-second latency.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">React</span>
+                            <span class="tech-badge">Express</span>
+                            <span class="tech-badge">WebSockets</span>
+                            <span class="tech-badge">Pandas</span>
+                        </div>
+                        <div class="project-outcome">
+                            <strong>Outcome:</strong> Processing 100K+ data points/minute with interactive
+                            visualizations and predictive indicators.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI/ML Focus Section -->
+    <section class="ai-ml" id="ai-ml">
+        <div class="container">
+            <div style="width: 100%">
+                <h2 class="section-title">AI/ML Capabilities</h2>
+                <div class="ai-ml-focus">
+                    <div class="ai-capability">
+                        <h3>Supervised Learning</h3>
+                        <p>Classification and regression models for prediction tasks. Experience with ensemble methods,
+                            neural networks, and model optimization.</p>
+                    </div>
+                    <div class="ai-capability">
+                        <h3>Unsupervised Learning</h3>
+                        <p>Clustering, dimensionality reduction, and anomaly detection. Applied to user segmentation and
+                            pattern discovery.</p>
+                    </div>
+                    <div class="ai-capability">
+                        <h3>Deep Learning</h3>
+                        <p>CNNs for computer vision, Transformers for NLP. Fine-tuning pre-trained models and building
+                            custom architectures.</p>
+                    </div>
+                    <div class="ai-capability">
+                        <h3>Model Deployment</h3>
+                        <p>Production-grade APIs with Flask, model versioning, A/B testing, and monitoring. Focus on
+                            latency and scalability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">Let's Build Something</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">Open to full-time opportunities, contract
+                    work, and technical consultations.</p>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero animations
+        gsap.to('.hero-content h1', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            delay: 0.2
+        });
+
+        gsap.to('.hero-content p', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            delay: 0.4
+        });
+
+        gsap.to('.cta-buttons', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            delay: 0.6
+        });
+
+        // Section title animations
+        gsap.utils.toArray('.section-title').forEach(title => {
+            gsap.to(title, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: title,
+                    start: 'top 80%',
+                }
+            });
+        });
+
+        // About content animation
+        gsap.to('.about-content', {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: '.about-content',
+                start: 'top 80%',
+            }
+        });
+
+        // Skill categories animation
+        gsap.utils.toArray('.skill-category').forEach((category, i) => {
+            gsap.to(category, {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: category,
+                    start: 'top 85%',
+                },
+                delay: i * 0.1
+            });
+        });
+
+        // Project cards animation
+        gsap.utils.toArray('.project-card').forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                },
+                delay: i * 0.15
+            });
+        });
+
+        // AI capabilities animation
+        gsap.utils.toArray('.ai-capability').forEach((cap, i) => {
+            gsap.to(cap, {
+                opacity: 1,
+                x: 0,
+                duration: 0.6,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: cap,
+                    start: 'top 85%',
+                },
+                delay: i * 0.1
+            });
+        });
+
+        // Contact form animation
+        gsap.to('.contact-form', {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: '.contact-form',
+                start: 'top 80%',
+            }
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for reaching out! This is a demo form.');
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
